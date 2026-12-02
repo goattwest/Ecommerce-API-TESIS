@@ -1,0 +1,14 @@
+logging:
+  level:
+    # Solo mensajes informativos, advertencias y errores. DEBUG genera mucho
+    # volumen de logs y gasta CPU y disco, lo que distorsionaría las mediciones
+    # de rendimiento con JMeter.
+    root: INFO
+    com.goattwest: INFO
+
+server:
+  error:
+    # Seguridad: evita que las respuestas de error expongan detalles internos
+    # (mensajes de excepciones o trazas de pila) a quien llame a la API.
+    include-message: never
+    include-stacktrace: never

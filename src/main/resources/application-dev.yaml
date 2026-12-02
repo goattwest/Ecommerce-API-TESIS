@@ -1,0 +1,12 @@
+spring:
+  config:
+    # Lee las variables (DB_URL, DB_USER, DB_PASSWORD...) desde un archivo .env
+    # ubicado en la raíz del proyecto. Así no hay que configurarlas una por una
+    # en el IDE. El
+    import: optional:file:.env[.properties]
+
+logging:
+  level:
+    # Muestra mensajes de depuración del código para facilitar el desarrollo. 
+    # El resto de librerías mantiene su nivel normal.
+    com.goattwest: DEBUG
