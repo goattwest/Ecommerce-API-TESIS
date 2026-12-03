@@ -10,3 +10,10 @@ logging:
     # Muestra mensajes de depuración del código para facilitar el desarrollo. 
     # El resto de librerías mantiene su nivel normal.
     com.goattwest: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

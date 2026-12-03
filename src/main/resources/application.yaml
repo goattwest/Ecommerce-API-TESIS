@@ -2,6 +2,10 @@ spring:
   application:
     name: ecommerce-api
 
+  jackson:
+    # Los contratos de la API usan snake_case (creado_en, producto_id, etc.).
+    property-naming-strategy: SNAKE_CASE
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USER}
@@ -25,6 +29,17 @@ server:
   port: 8080
   shutdown: graceful
 
+app:
+  jwt:
+    # Secreto obligatorio inyectado por variable de entorno (REQ-A-05).
+    secret: ${JWT_SECRET}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  admin:
+    # Bootstrap opcional del primer administrador. Si ambas variables están
+    # vacías no se crea ningún usuario.
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
 management:
   endpoints:
     web:
@@ -33,3 +48,10 @@ management:
   endpoint:
     health:
       show-details: never
+
+springdoc:
+  # La documentación solo se habilita en el perfil dev (REQ-A-04).
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

@@ -1,3 +1,6 @@
+-- Esquema inicial de la API de comercio electrónico.
+-- Autor: Gustavo López
+
 CREATE TABLE usuarios (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nombre        VARCHAR(100) NOT NULL,
@@ -53,4 +56,4 @@ CREATE TABLE pedido_articulos (
 
 CREATE INDEX idx_productos_categoria ON productos (categoria);
 CREATE INDEX idx_productos_precio    ON productos (precio);
-CREATE INDEX idx_pedidos_usuario     ON pedidos (usuario_id, creado_en DESC);
+CREATE INDEX idx_pedidos_usuario     ON pedidos (usuario_id, id DESC);
