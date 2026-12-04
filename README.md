@@ -39,34 +39,6 @@ La API está diseñada siguiendo como referencia el diseño de la **API de Shopi
 
 ---
 
-## 🗄️ Modelo de Datos
-
-### Entidades Principales
-
-```
-usuarios (1) ──────< (N) carrito_articulos >────── (N) productos
-    │
-    └──── (N) pedidos (1) ──────< (N) pedido_articulos >────── (N) productos
-```
-
-### Tablas
-
-| Tabla | Descripción |
-|-------|-------------|
-| `usuarios` | Clientes y administradores (roles: CLIENTE, ADMIN) |
-| `productos` | Catálogo con stock, precio, categoría, estado activo |
-| `carrito_articulos` | Artículos del carrito por usuario (PK compuesta) |
-| `pedidos` | Órdenes confirmadas con total y estado |
-| `pedido_articulos` | Líneas de pedido con precio unitario histórico |
-
-### Índices
-
-- `idx_productos_categoria` — Filtros por categoría
-- `idx_productos_precio` — Filtros por rango de precio
-- `idx_pedidos_usuario` — Historial de pedidos por usuario (orden descendente)
-
----
-
 ## 🔌 Endpoints de la API
 
 ### Autenticación (`/api/auth`)
