@@ -2,7 +2,7 @@
 
 Servicio web de E-Commerce RESTful desarrollado con **Spring Boot 4.2.0** y **Java 21** como parte de una tesis de investigación para comparar el desempeño y la superficie de ataque entre máquinas virtuales y contenedores Docker.
 
-## 📋 Descripción General
+## Descripción General
 
 Esta API implementa un sistema completo de comercio electrónico con las siguientes funcionalidades:
 
@@ -15,7 +15,7 @@ La API está diseñada siguiendo como referencia el diseño de la **API de Shopi
 
 ---
 
-## 🏗️ Arquitectura y Stack Tecnológico
+## Arquitectura y Stack Tecnológico
 
 | Componente | Tecnología | Versión |
 |------------|------------|---------|
@@ -34,8 +34,8 @@ La API está diseñada siguiendo como referencia el diseño de la **API de Shopi
 
 | Perfil | Uso | Swagger UI |
 |--------|-----|------------|
-| `dev` | Desarrollo local con `.env` | ✅ Habilitado en `/swagger-ui.html` |
-| `prod` | Producción (VM o Docker) | ❌ Deshabilitado (seguridad) |
+| `dev` | Desarrollo local con `.env` | Habilitado en `/swagger-ui.html` |
+| `prod` | Producción (VM o Docker) | Deshabilitado (seguridad) |
 
 ---
 
@@ -135,7 +135,7 @@ ADMIN_PASSWORD=<contraseña_admin>
 
 ---
 
-## 🚀 Despliegue Local (Desarrollo)
+## Despliegue Local (Desarrollo)
 
 ### Prerrequisitos
 
@@ -174,7 +174,7 @@ La API estará disponible en:
 
 ---
 
-## 🐳 Despliegue en Contenedor Docker
+## Despliegue en Contenedor Docker
 
 ### Prerrequisitos
 
@@ -352,7 +352,7 @@ docker compose down
 
 ---
 
-## 🖥️ Despliegue en Máquina Virtual (VM)
+## Despliegue en Máquina Virtual (VM)
 
 Basado en las especificaciones de la tesis (Sección 3.5), el entorno VM debe replicar exactamente los mismos recursos que el entorno Docker.
 
@@ -577,47 +577,7 @@ tail -f /var/log/nginx/access.log
 
 ---
 
-## 🔐 Seguridad Perimetral (Según Tesis)
-
-### Configuración Requerida en Ambos Entornos
-
-| Aspecto | Configuración |
-|---------|---------------|
-| **TLS** | Habilitado en Azure PostgreSQL (sslmode=require) |
-| **JWT** | HS256, expiración 3600s, claim `rol` para autorización |
-| **BCrypt** | Cost por defecto (10) para hash de contraseñas |
-| **Error Handling** | Sin stacktraces ni mensajes internos en prod (`server.error.include-message=never`) |
-| **CORS** | No configurado (same-origin por defecto) |
-| **Rate Limiting** | No implementado (añadir en NGINX si necesario) |
-
-### Puertos Expuestos
-
-| Entorno | Puerto | Servicio |
-|---------|--------|----------|
-| VM | 22 | SSH (gestión) |
-| VM | 80/443 | NGINX (HTTP/HTTPS público) |
-| VM | 8080 | Spring Boot (solo localhost, via NGINX) |
-| Docker | 80/443 | NGINX container (puerto host) |
-| Docker | 8080 | Spring Boot container (red interna `backend_net`) |
-
-### Auditoría de Superficie de Ataque (OWASP/NIST)
-
-La tesis define el uso de:
-- **Nmap** — Escaneo de puertos y servicios
-- **Wireshark** — Análisis de tráfico de red
-- **Apache JMeter** — Pruebas de carga y estrés
-
-```bash
-# Ejemplo escaneo básico Nmap
-nmap -sS -p- <IP_VM_O_DOCKER_HOST>
-
-# Escaneo de servicios con versión
-nmap -sV -p 80,443,8080,22 <IP>
-```
-
----
-
-## 📊 Monitoreo y Observabilidad
+## Monitoreo y Observabilidad
 
 ### Actuator Endpoints (Solo `/health` expuesto en prod)
 
@@ -642,28 +602,7 @@ Añadir dependencia `micrometer-registry-prometheus` y exponer `/actuator/promet
 
 ---
 
-## 🧪 Pruebas de Rendimiento (JMeter)
-
-La tesis utiliza Apache JMeter para simular carga concurrente:
-
-```bash
-# Descargar JMeter
-wget https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz
-tar -xzf apache-jmeter-5.6.3.tgz
-
-# Ejecutar plan de prueba (crear .jmx con hilos, ramp-up, loop)
-./apache-jmeter-5.6.3/bin/jmeter -n -t test-plan.jmx -l results.jtl -e -o report/
-```
-
-**Parámetros de prueba típicos (según tesis):**
-- Hilos concurrentes: 100-500
-- Ramp-up: 30-60 segundos
-- Duración: 5-10 minutos
-- Escenarios mixtos: catálogo (lectura), carrito/pedidos (escritura), autenticación JWT
-
----
-
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 ecommerce-api/
@@ -694,65 +633,3 @@ ecommerce-api/
 ```
 
 ---
-
-## 📚 Referencias de la Tesis
-
-Este repositorio implementa el servicio web objeto de estudio en:
-
-> **López González, G. A.** (2026). *Análisis comparativo del desempeño y superficie de ataque entre máquinas virtuales y contenedores Docker en el despliegue de servicios web*. Tesis de Experiencia Recepcional. Universidad Veracruzana, Facultad de Estadística e Informática. Director: Dr. Jesús Roberto Méndez Ortiz. Codirector: Dr. José Rafael Rojano Cáceres.
-
-### Capítulos Relevantes
-
-- **Cap. 3.1.3** — Elección de E-Commerce como dominio de prueba
-- **Cap. 3.2** — Requerimientos funcionales, rendimiento, interfaz, seguridad
-- **Cap. 3.3** — Modelo de datos (ER, diccionario, índices)
-- **Cap. 3.4** — Definición de endpoints (paralelo con Shopify API)
-- **Cap. 3.5** — **Entornos de despliegue** (especificaciones VM vs Docker, topología de red)
-
----
-
-## 🛠️ Comandos Útiles
-
-```bash
-# Compilar y testear
-./mvnw clean verify
-
-# Solo compilar JAR
-./mvnw clean package -DskipTests
-
-# Ejecutar en dev con hot reload (necesita spring-boot-devtools)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
-
-# Ver dependencias
-./mvnw dependency:tree
-
-# Limpiar todo
-./mvnw clean && rm -rf target/
-
-# Docker: build sin cache
-docker build --no-cache -t ecommerce-api:latest .
-
-# Docker: ver uso de recursos
-docker stats
-
-# VM: ver estado servicios
-systemctl status springboot nginx
-
-# VM: seguir logs en tiempo real
-journalctl -u springboot -f --since "5 minutes ago"
-```
-
----
-
-## 📄 Licencia
-
-Proyecto académico para tesis de licenciatura. Uso educativo e investigativo.
-
----
-
-## 👨‍💻 Autor
-
-**Gustavo Alejandro López González**  
-Licenciatura en Ingeniería en Sistemas Computacionales y Tecnologías de la Información  
-Universidad Veracruzana — Facultad de Estadística e Informática, Región Xalapa  
-Noviembre 2026
