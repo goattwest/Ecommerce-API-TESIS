@@ -580,7 +580,6 @@ Añadir dependencia `micrometer-registry-prometheus` y exponer `/actuator/promet
 ecommerce-api/
 ├── .env.example                 # Plantilla variables de entorno
 ├── .mvn/wrapper/                # Maven Wrapper
-├── main.pdf                     # Documento de tesis (57 págs)
 ├── pom.xml                      # Configuración Maven
 ├── mvnw / mvnw.cmd              # Wrapper scripts
 ├── HELP.md                      # Info Spring Boot inicial
