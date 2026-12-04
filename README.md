@@ -2,8 +2,6 @@
 
 Servicio web de E-Commerce RESTful desarrollado con **Spring Boot 4.2.0** y **Java 21** como parte de una tesis de investigación para comparar el desempeño y la superficie de ataque entre máquinas virtuales y contenedores Docker.
 
-## Descripción General
-
 Esta API implementa un sistema completo de comercio electrónico con las siguientes funcionalidades:
 
 - **Gestión de identidad**: Registro y autenticación de usuarios con JWT
@@ -12,8 +10,6 @@ Esta API implementa un sistema completo de comercio electrónico con las siguien
 - **Procesamiento de pedidos**: Conversión de carrito a pedido con descuento de stock atómico
 
 La API está diseñada siguiendo como referencia el diseño de la **API de Shopify** y cumple con los requerimientos funcionales, de rendimiento, de interfaz externa y restricciones tecnológicas definidos en la tesis.
-
----
 
 ## Arquitectura y Stack Tecnológico
 
@@ -39,7 +35,7 @@ La API está diseñada siguiendo como referencia el diseño de la **API de Shopi
 
 ---
 
-## 🔌 Endpoints de la API
+## Endpoints de la API
 
 ### Autenticación (`/api/auth`)
 
@@ -84,7 +80,7 @@ La API está diseñada siguiendo como referencia el diseño de la **API de Shopi
 
 ---
 
-## ⚙️ Variables de Entorno Requeridas
+## Variables de Entorno Requeridas
 
 Crea un archivo `.env` en la raíz del proyecto (para desarrollo) o configura estas variables en el entorno de despliegue:
 
